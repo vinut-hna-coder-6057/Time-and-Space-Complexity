@@ -1,0 +1,27 @@
+Longest Substring Without Repeating Characters (Medium – Sliding Window)
+int longestSubstring(String s) {
+    Set<Character> set = new HashSet<>();   // Space: O(k)
+    int l = 0, maxLen = 0;
+
+    for (int r = 0; r < s.length(); r++) {  // Loop runs O(n)
+        while (set.contains(s.charAt(r))) { // Each char removed once → O(n)
+            set.remove(s.charAt(l));         // O(1)
+            l++;
+        }
+        set.add(s.charAt(r));                // O(1)
+        maxLen = Math.max(maxLen, r - l + 1);// O(1)
+    }
+    return maxLen;
+}
+
+Step-wise Complexity
+Step	Operation	Time	Space
+Init HashSet	—	O(1)	O(k)
+Right pointer loop	n times	O(n)	—
+While loop (amortized)	n removals	O(n)	—
+Add / remove	—	O(1)	—
+✅ Overall
+
+Time: O(n)
+
+Space: O(k) (unique characters)
