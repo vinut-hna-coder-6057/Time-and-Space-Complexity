@@ -1,0 +1,24 @@
+We had an algorithm that took in an array of strings,sort each string and then sorted the full array.What is time complexity?
+let us take an array = ["Github", "Gitlab","VSCODE"]
+
+SORT EACH STRING:
+
+let us sort github.we have 6 letters in it.
+when we sort it with optimized sort it will take us o(nlongn) time - merge sort.
+so to sort github - o(6log6)
+           gitlab - o(6log6)
+           VSCODE - same
+so finally to sort each string - o(nlongn)
+
+
+SORT FULL ARRAY:
+Let s = length of string
+    a = length of array
+so sort each string - o(s logs)
+we have 'a' strings so it is (a*s*logs)
+while we are sorting strings in array we do comparisions so it is - o(a loga)
+each string take - (s*a*loga)
+so total 
+o(a*s(log a+ logs))
+            
+
